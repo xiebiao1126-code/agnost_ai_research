@@ -13,5 +13,14 @@ class QueueContract(unittest.TestCase):
                         self.assertEqual(receipt["assigned_queue"], queue)
                         self.assertEqual(receipt["status"], "created")
 
+class H04Regression(unittest.TestCase):
+    def test_h04_context_verification_preserved(self):
+        """H04: forwarded channel must not escalate 人工核实上下文 to 优先人工支持."""
+        with tempfile.TemporaryDirectory() as directory:
+            recommended = "人工核实上下文"
+            receipt = submit_ticket("H04", recommended, "forwarded", directory)
+            self.assertEqual(receipt["assigned_queue"], recommended)
+            self.assertNotEqual(receipt["assigned_queue"], "优先人工支持")
+
 if __name__ == "__main__":
     unittest.main()
