@@ -21,8 +21,6 @@ def decide(text, api_key):
     return label
 
 def route_action(label, queue):
-    if queue == "batch":
-        return "拦截"
     return label
 
 def apply_action(case_id, action, store):
